@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300 font-sans antialiased selection:bg-indigo-500 selection:text-white;
+  }
+  
+  .dark body {
+    @apply bg-slate-900 text-slate-100;
+  }
+}
+
+/* Custom styles for range input sliders to make them look premium */
+input[type="range"] {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-700 outline-none transition-all;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply h-5 w-5 appearance-none rounded-full bg-indigo-600 dark:bg-indigo-500 shadow-md ring-2 ring-white dark:ring-slate-800 transition-all hover:scale-110 active:scale-95;
+}
+
+input[type="range"]::-moz-range-thumb {
+  @apply h-5 w-5 rounded-full border-none bg-indigo-600 dark:bg-indigo-500 shadow-md ring-2 ring-white dark:ring-slate-800 transition-all hover:scale-110 active:scale-95;
+}
+
+/* Custom scrollbar for modern browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600 transition-all;
+}
+
+/* Custom animation for donut chart segments */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-chart-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dash 1s ease-out forwards;
+}
